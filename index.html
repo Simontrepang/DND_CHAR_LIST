@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0f0c08">
 <title>CharacterList ver.7.0</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CharacterList">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f0c08">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -211,6 +218,10 @@ body.light .hdr{background:linear-gradient(to bottom,#e8d8c0,var(--bg))}
 .mc-block-title{font-family:'Cinzel',serif;font-size:9px;color:var(--go);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
 .mc-remove{position:absolute;top:8px;right:8px;background:transparent;border:none;color:var(--rb);cursor:pointer;font-size:14px;padding:0;-webkit-appearance:none}
 .char-mc-level{font-family:"Crimson Text",serif;font-size:14px;font-weight:400;color:var(--go);margin-left:8px}
+
+.ios-banner{display:none;position:fixed;bottom:0;left:0;right:0;background:#1c1710;border-top:2px solid var(--go);padding:12px 16px;z-index:100;font-family:'Crimson Text',serif;font-size:13px;color:var(--tx);text-align:center}
+.ios-banner b{color:var(--gb)}
+.ios-banner-close{position:absolute;top:8px;right:12px;background:none;border:none;color:var(--mt);font-size:18px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -698,6 +709,19 @@ function searchDndSu(){
   if(!q||!q.trim())return;
   window.open('https://www.google.com/search?q=site:dnd.su+'+encodeURIComponent(q.trim()),'_blank');
 }
+
+function dismissBanner(){
+  document.getElementById('iosBanner').style.display='none';
+  localStorage.setItem('iosBannerDismissed','1');
+}
+function showIosBanner(){
+  const isIos=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStandalone=window.navigator.standalone;
+  const dismissed=localStorage.getItem('iosBannerDismissed');
+  if(isIos&&!isStandalone&&!dismissed){
+    document.getElementById('iosBanner').style.display='block';
+  }
+}
 function loadTheme(){
   if(localStorage.getItem('dnd5e-theme')==='light')document.body.classList.add('light');
 }
@@ -811,6 +835,11 @@ ${(c.attacks||[]).length?`<div class="section-title">Атаки</div>${c.attacks
 ${spells.length?`<div class="section-title">Заклинания</div><div style="font-size:12px;color:#8a6a3a;margin-bottom:8px">Хар-ка: ${c.spellMod} · Бонус атаки: ${fmt2(+c.spellAtk||0)} · СЛ: ${c.spellSave||8}</div>${spHtml}`:''}
 ${c.notes?`<div class="section-title">Заметки</div><div class="notes">${c.notes}</div>`:''}
 <div class="footer">Создано в D&D 5e · Персонаж · ${new Date().toLocaleDateString('ru')}</div>
+<div class="ios-banner" id="iosBanner">
+  <button class="ios-banner-close" onclick="dismissBanner()">✕</button>
+  Добавь на экран Домой:<br>
+  <b>Поделиться → На экран «Домой»</b> — и приложение всегда под рукой
+</div>
 </body></html>`;
   const name=(c.name||'персонаж').replace(/\s+/g,'_');
   const blob=new Blob([doc],{type:'text/html'});

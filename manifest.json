@@ -1,0 +1,22 @@
+{
+  "name": "CharacterList",
+  "short_name": "CharacterList",
+  "description": "Лист персонажа D&D 5e",
+  "start_url": "/DND_CHAR_LIST/",
+  "display": "standalone",
+  "background_color": "#0f0c08",
+  "theme_color": "#0f0c08",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
